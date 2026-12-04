@@ -21,6 +21,22 @@ const upload = multer({
   limits: { fileSize: 50 * 1024 * 1024, files: 20 }
 });
 
+// The library is private: only this computer's own pages may use it. A Host check stops another
+// website reaching it through DNS rebinding, and an Origin check stops one posting to it.
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
+const EXTRA_HOSTS = (process.env.ALLOWED_HOSTS || '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
+const allowedHost = (h) => LOCAL.test(h) || EXTRA_HOSTS.includes(h.toLowerCase().replace(/:\d+$/, ''));
+app.use((req, res, next) => {
+  const host = req.headers.host || '';
+  const origin = req.headers.origin;
+  let originHost = '';
+  try { originHost = origin ? new URL(origin).host : ''; } catch { originHost = '?'; }
+  if (!allowedHost(host) || (origin && origin !== 'null' && !allowedHost(originHost)) || origin === 'null') {
+    return res.status(403).json({ error: 'Second Brain only answers its own pages on this computer.' });
+  }
+  next();
+});
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 

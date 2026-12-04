@@ -63,3 +63,30 @@ test('add, search, show and check from the command line', () => {
   assert.equal(brain('list').out.length, 1);
   assert.equal(brain('search').code, 2);
 });
+
+test('a document left half-indexed by a stopped run is indexed again, not waited on forever', () => {
+  const note = path.join(dir, 'stuck.md');
+  fs.writeFileSync(note, '# Stuck\n\nThis note was being indexed when the command that added it was stopped.\n');
+  const first = brain('add', note);
+  assert.equal(first.out[0].status, 'ready');
+  const Database = require('better-sqlite3');
+  const d = new Database(env.DB_FILE);
+  d.prepare("UPDATE documents SET status = 'embedding' WHERE id = ?").run(first.out[0].documentId);
+  d.close();
+  const r = spawnSync(process.execPath, [BIN, 'add', note], { env, encoding: 'utf8', timeout: 30000 });
+  assert.equal(r.status, 0, r.stderr || 'timed out');
+  assert.equal(JSON.parse(r.stdout)[0].status, 'ready');
+});
+
+test('a collection is searched on its own, however much of the library outranks it', () => {
+  for (let i = 0; i < 50; i++) {
+    fs.writeFileSync(path.join(dir, `memo${i}.md`), `# Memo ${i}\n\nThe budget meeting ${i} approved the budget and the budget review for project ${i}.\n`);
+  }
+  brain('add', ...Array.from({ length: 50 }, (_, i) => path.join(dir, `memo${i}.md`)));
+  const hr = path.join(dir, 'hr.md');
+  fs.writeFileSync(hr, '# HR\n\nThe annual budget for training is 2000 EUR per person.\n');
+  brain('add', hr, '--collection', 'hr');
+  const found = brain('search', 'budget', '--collection', 'hr');
+  assert.equal(found.out.results.length, 1);
+  assert.equal(found.out.results[0].document, 'hr.md');
+});

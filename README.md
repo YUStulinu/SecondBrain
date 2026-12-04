@@ -208,7 +208,7 @@ now be in the passage as written, in the app and in `brain` alike.
 | Answering | one Claude call per question; only the retrieved passages are sent, not your whole library |
 | Search only | free, no network at all with local embeddings |
 
-Everything is stored in `data/brain.db`. The server listens on `127.0.0.1`, so nothing on your network can reach it, and `data/`, `models/` and `.env` are gitignored.
+Everything is stored in `data/brain.db`. The server listens on `127.0.0.1`, so nothing on your network can reach it, and it answers only pages served from this computer (`localhost`), so another website open in your browser cannot read or change your library. If you put it behind a name of your own, list that name in `ALLOWED_HOSTS` in `.env`. `data/`, `models/` and `.env` are gitignored.
 
 ---
 
