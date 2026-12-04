@@ -100,6 +100,17 @@ test('a quote with a changed number is rejected, though its words all match', ()
   assert.equal(quoteAppearsIn('Submit receipts within 30 days. Claims older than 90 days', policy), true);
 });
 
+test('a quote that drops or adds a negation, or reorders words from all over the passage, is rejected', () => {
+  const t = 'Expenses up to 100 EUR need no approval beforehand. Anything above 100 EUR needs your manager approval, ' +
+    'and travel is booked by the office team within five working days of the request.';
+  assert.equal(quoteAppearsIn('Expenses up to 100 EUR need no approval beforehand', t), true);
+  assert.equal(quoteAppearsIn('Expenses up to 100 EUR need approval beforehand', t), false, 'dropped "no"');
+  assert.equal(quoteAppearsIn('Anything above 100 EUR does not need your manager approval', t), false, 'added "not"');
+  assert.equal(quoteAppearsIn('the office manager needs approval for travel above 100 EUR', t), false, 'words from all over');
+  assert.equal(quoteAppearsIn('travel is booked by the office team within five days of the request', t), true, 'one word dropped');
+  assert.equal(quoteAppearsIn('segmentele pot fi trimise cu confirmare', 'Segmentele pot fi trimise fără confirmare.'), false);
+});
+
 test('highlighting marks the query words, diacritics included', () => {
   const { html } = highlight('Se stabilește o conexiune prin handshake.', 'conexiune handshake');
   assert.match(html, /<mark>conexiune<\/mark>/);
