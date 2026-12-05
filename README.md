@@ -1,6 +1,6 @@
 # Second Brain
 
-> **Use it from your AI agent.** The [Search Your Documents with Checked Citations](https://agensi.io/skills/search-your-documents-with-checked-citations) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you.
+> **Use it from your AI agent.** The [Search Your Documents with Checked Citations](https://agensi.io/skills/search-your-documents-with-checked-citations) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/cGL81) and [Gumroad](https://iustinprodan.gumroad.com/l/uyoumi).
 
 A private knowledge base you can question. Put your PDFs, lecture notes, saved articles and documentation in, then ask in plain language — and get an answer built only from your own material, where every claim carries a quote you can open and check.
 
