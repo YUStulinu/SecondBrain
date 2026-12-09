@@ -2,6 +2,8 @@
 
 > **Use it from your AI agent.** The [Search Your Documents with Checked Citations](https://agensi.io/skills/search-your-documents-with-checked-citations) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/cGL81) and [Gumroad](https://iustinprodan.gumroad.com/l/uyoumi).
 
+> **Try it free first.** [SecondBrain Lite](https://agensi.io/skills/free-ask-your-documents-answers-with-exact-quotes) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/HnU5j) and [Gumroad](https://iustinprodan.gumroad.com/l/secondbrain-lite).
+
 A private knowledge base you can question. Put your PDFs, lecture notes, saved articles and documentation in, then ask in plain language — and get an answer built only from your own material, where every claim carries a quote you can open and check.
 
 Everything runs on your machine. The documents never leave it.
