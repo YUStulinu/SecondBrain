@@ -77,3 +77,12 @@ test('text-like files are read and cleaned; .doc and unknown types are refused',
   await assert.rejects(extract(Buffer.from('x'), 'image.png'), { status: 400, message: /Unsupported file type ".png"/ });
   await assert.rejects(extract(Buffer.from('x'), 'noext'), { status: 400, message: /"unknown"/ });
 });
+
+test('a scanned PDF page is read with OCR', { timeout: 180000 }, async () => {
+  const fs = require('fs');
+  const path = require('path');
+  const r = await extract(fs.readFileSync(path.join(__dirname, 'fixtures', 'scanned.pdf')), 'scanned.pdf');
+  assert.deepEqual(r.ocrPages, [1]);
+  assert.match(r.text, /Expenses up to 100 EUR need no approval beforehand/);
+  assert.equal(r.pages[0].page, 1);
+});

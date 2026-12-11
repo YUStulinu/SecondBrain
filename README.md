@@ -162,7 +162,7 @@ Collections are optional labels — put your Networking course in one and your w
 
 - **Ask a real question, not keywords.** Hybrid search handles both, but the answer step works from the question's meaning.
 - **Notes with headings index better.** Structure is what the chunker cuts on, so a Markdown note with `##` headings retrieves far better than a wall of text.
-- **If a PDF is a scan, it has no text.** The app says so rather than indexing an empty document. It needs OCR first — this project doesn't do OCR.
+- **Scanned PDFs are read with OCR.** Pages with no text layer are rendered and read by Tesseract on your computer; the document is marked "Read with OCR" with the page numbers, since OCR can misread a character. English by default: set `OCR_LANGS` in `.env` (e.g. `eng+ron`) for other languages, or `OCR=off` to skip it.
 - **Trust the badge.** *Partly answered* and the `unverified` markers are the system telling you it couldn't back something up. That signal is the most useful thing here.
 
 ---
@@ -211,6 +211,7 @@ now be in the passage as written, in the app and in `brain` alike.
 | OpenAI embeddings | ~$0.02 per million tokens; your document text is sent to OpenAI |
 | Answering | one Claude call per question; only the retrieved passages are sent, not your whole library |
 | Search only | free, no network at all with local embeddings |
+| OCR of scanned PDFs | free, runs on your computer; only the Tesseract language data is downloaded, once, into `models/` |
 
 Everything is stored in `data/brain.db`. The server listens on `127.0.0.1`, so nothing on your network can reach it, and it answers only pages served from this computer (`localhost`), so another website open in your browser cannot read or change your library. If you put it behind a name of your own, list that name in `ALLOWED_HOSTS` in `.env`. `data/`, `models/` and `.env` are gitignored.
 
@@ -265,7 +266,7 @@ Because the extracted text is kept alongside each document, this rebuilds locall
 
 ## Limits, honestly
 
-- **No OCR.** Scanned PDFs are detected and reported, not read.
+- **OCR is plain Tesseract.** Clean scans read well; handwriting, photos at an angle and low-resolution faxes do not. Each language is a separate download (about 10 MB, once).
 - **Vector search is exact, not approximate.** `sqlite-vec` scans every vector, which is fast up to roughly 100k passages — comfortably more than a personal library. Beyond that you'd want an ANN index or Postgres with pgvector, and the schema maps across cleanly.
 - **No reranking model.** RRF fusion does the merging. A cross-encoder reranker would improve the top few results at the cost of another model download.
 - **One user, one machine.** No accounts, no sharing — by design.
