@@ -1,8 +1,8 @@
 # Second Brain
 
-> **Use it from your AI agent.** The [Ask Questions About Your PDF & Word Files: Quotes Checked](https://agensi.io/skills/ask-questions-about-your-pdf-word-files-quotes-checked) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/cGL81) and [Gumroad](https://iustinprodan.gumroad.com/l/uyoumi).
+> **Use it from your AI agent.** The [Ask Questions About Your PDF & Word Files: Quotes Checked](https://agensi.io/skills/ask-questions-about-your-pdf-word-files-quotes-checked) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/cGL81), [Gumroad](https://iustinprodan.gumroad.com/l/uyoumi) and [AgentAlley](https://agentalley.io/item/?slug=secondbrain-search-your-files-with-checked-citations).
 
-> **Try it free first.** [SecondBrain Lite](https://agensi.io/skills/free-ask-your-documents-answers-with-exact-quotes) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/HnU5j) and [Gumroad](https://iustinprodan.gumroad.com/l/secondbrain-lite).
+> **Try it free first.** [SecondBrain Lite](https://agensi.io/skills/free-ask-your-documents-answers-with-exact-quotes) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/HnU5j), [Gumroad](https://iustinprodan.gumroad.com/l/secondbrain-lite) and [AgentAlley](https://agentalley.io/item/?slug=secondbrain-lite-free-ask-your-documents).
 
 A private knowledge base you can question. Put your PDFs, lecture notes, saved articles and documentation in, then ask in plain language — and get an answer built only from your own material, where every claim carries a quote you can open and check.
 
