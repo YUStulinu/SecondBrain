@@ -171,8 +171,7 @@ Collections are optional labels — put your Networking course in one and your w
 
 An agent can write the answer itself, so it needs no Anthropic key. What it can't do alone is keep
 a searchable index of your files or prove its quotes. The `brain` command line covers both, with
-the same code the app uses. The [Second Brain skill on Agensi](https://agensi.io/skills/ask-questions-about-your-pdf-word-files-quotes-checked)
-works this way:
+the same code the app uses:
 
 ```bash
 node bin/brain.js add notes/*.md report.pdf --collection work   # index, and wait until done
@@ -196,6 +195,13 @@ incident postmortem. Indexed with the local model, they gave 20 passages in unde
   claims expire after 60 days where the handbook says 90, and a 1,000 EUR budget where it says 500.
   `check` kept the three right ones, marked the two wrong claims `[unverified]`, and lowered the
   confidence from high to partial.
+
+The [Second Brain skill on Agensi](https://agensi.io/skills/ask-questions-about-your-pdf-word-files-quotes-checked)
+does not need this app. It brings its own Python script (standard library only), which searches by
+words and reads PDF, Word, Excel, PowerPoint, EPUB, e-mail and text files. It also flags sentences
+with no source, shows what was searched when the answer is not in the documents, warns when a saved
+answer's source changes, and makes answer sheets, Anki cards and quizzes. This app adds search by
+meaning and OCR.
 
 That second test found a gap in the check. A quote's words only had to be 85% present, and numbers
 are too short to count as words, so "60 days" passed for "90 days". Every number in a quote must
