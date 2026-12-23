@@ -277,3 +277,7 @@ Because the extracted text is kept alongside each document, this rebuilds locall
 - **No reranking model.** RRF fusion does the merging. A cross-encoder reranker would improve the top few results at the cost of another model download.
 - **One user, one machine.** No accounts, no sharing — by design.
 - **The check proves quotes, not reasoning.** It confirms that every quoted sentence and number is in the passage it names. It does not judge whether the claim beside the quote says the same thing.
+
+---
+
+[Commit history](https://github.com/YUStulinu/SecondBrain/commits/main/) · [Contributors](https://github.com/YUStulinu/SecondBrain/graphs/contributors)
