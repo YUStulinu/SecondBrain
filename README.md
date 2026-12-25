@@ -1,6 +1,6 @@
 # Second Brain
 
-> **Use it from your AI agent.** The [Ask Questions About Your PDF & Word Files: Quotes Checked](https://agensi.io/skills/ask-questions-about-your-pdf-word-files-quotes-checked) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/cGL81), [Gumroad](https://iustinprodan.gumroad.com/l/uyoumi) and [AgentAlley](https://agentalley.io/item/?slug=secondbrain-search-your-files-with-checked-citations).
+> **Use it from your AI agent.** The [Chat with PDF: Ask Questions About Your Documents & Files](https://agensi.io/skills/chat-with-pdf-ask-questions-about-your-documents-files) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/cGL81), [Gumroad](https://iustinprodan.gumroad.com/l/uyoumi) and [AgentAlley](https://agentalley.io/item/?slug=secondbrain-search-your-files-with-checked-citations).
 
 > **Try it free first.** [SecondBrain Lite](https://agensi.io/skills/free-ask-your-documents-answers-with-exact-quotes) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/HnU5j), [Gumroad](https://iustinprodan.gumroad.com/l/secondbrain-lite) and [AgentAlley](https://agentalley.io/item/?slug=secondbrain-lite-free-ask-your-documents).
 
@@ -196,7 +196,7 @@ incident postmortem. Indexed with the local model, they gave 20 passages in unde
   `check` kept the three right ones, marked the two wrong claims `[unverified]`, and lowered the
   confidence from high to partial.
 
-The [Second Brain skill on Agensi](https://agensi.io/skills/ask-questions-about-your-pdf-word-files-quotes-checked)
+The [Second Brain skill on Agensi](https://agensi.io/skills/chat-with-pdf-ask-questions-about-your-documents-files)
 does not need this app. It brings its own Python script (standard library only), which searches by
 words and reads PDF, Word, Excel, PowerPoint, EPUB, e-mail and text files. It also flags sentences
 with no source, shows what was searched when the answer is not in the documents, warns when a saved
